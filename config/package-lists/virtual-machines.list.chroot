@@ -1,0 +1,10 @@
+gir1.2-spiceclientgtk-3.0 \
+libvirt-daemon-system \
+ovmf \
+qemu-system-gui \
+qemu-system-modules-spice \
+qemu-system-x86 \
+qemu-utils \
+spice-vdagent \
+virt-manager \
+virtiofsd

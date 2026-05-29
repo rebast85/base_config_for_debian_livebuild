@@ -1,0 +1,27 @@
+#!/bin/bash
+# Change this to set the name of the resulting ISO.
+IMAGE_NAME="debian-personal-livecd-LXQT"
+lb config noauto \
+--distribution stable \
+--interactive false \
+--apt apt-get \
+--apt-indices false \
+--apt-options "--yes" \
+--apt-recommends false \
+--apt-source-archives false \
+--architecture amd64 \
+--archive-areas "main contrib non-free non-free-firmware" \
+--backports true \
+--binary-image iso-hybrid \
+--bootappend-live "boot=live components username=debian live-config.user-default-groups=audio,bluetooth,cdrom,dip,floppy,lpadmin,netdev,nordvpn,plugdev,scanner,sudo,video" \
+--color \
+--debian-installer live \
+--image-name "$IMAGE_NAME" \
+--initramfs-compression gzip \
+--iso-publisher "Robert Bast" \
+--linux-packages "linux-image linux-headers" \
+--memtest memtest86+ \
+--mode debian \
+--parent-archive-areas "main contrib non-free non-free-firmware" \
+--security true \
+--updates true \

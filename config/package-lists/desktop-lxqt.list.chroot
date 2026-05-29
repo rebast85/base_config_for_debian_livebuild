@@ -1,0 +1,27 @@
+alacarte \
+blueman \
+flatseal \
+font-manager \
+galternatives \
+python3-pyqt5 \
+gnome-package-updater \
+gsmartcontrol \
+gvfs \
+gvfs-backends \
+gvfs-fuse \
+kwalletmanager \
+liblxqt-backlight-helper \
+libreoffice-gtk3 \
+lxqt \
+network-manager-applet \
+package-update-indicator \
+papirus-icon-theme \
+qt6-image-formats-plugins
+sddm \
+sddm-theme-elarun \
+synaptic \
+system-config-printer \
+xscreensaver \
+xscreensaver-data-extra \
+xscreensaver-gl \
+xscreensaver-gl-extra

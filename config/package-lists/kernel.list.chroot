@@ -1,0 +1,5 @@
+firmware-iwlwifi \
+firmware-linux \
+intel-microcode \
+linux-image-amd64 \
+linux-source

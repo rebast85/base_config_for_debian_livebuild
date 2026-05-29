@@ -1,0 +1,40 @@
+#!/bin/sh
+
+set -e
+
+# Set up flatpak repository
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
+# Install M64py Mupen64plus N64 emulator frontend
+flatpak install net.sourceforge.m64py.M64Py -y
+
+# Enable i386 architecture packages, for Steam and wine32 install.
+dpkg --add-architecture i386
+apt-get update
+
+# Install Steam
+apt-get install --no-install-recommends -y steam-installer
+
+# Also install these additional libraries. They are needed for Vulkan and 32-bit games support.
+apt-get install -y mesa-vulkan-drivers libglx-mesa0:i386 mesa-vulkan-drivers:i386 libgl1-mesa-dri:i386
+
+# Install ProtonUp-Qt flatpak (needed to get better versions of Proton for Steam)
+flatpak install net.davidotek.pupgui2 -y
+
+# Install Wine32
+apt-get install --install-recommends -y wine32
+
+# Mark the following i386 packages as manually installed, otherwise they will show up as autoremove packages in livecd / installation!
+apt-mark manual glib-networking:i386 gstreamer1.0-plugins-base:i386 gstreamer1.0-plugins-good:i386 gstreamer1.0-x:i386 krb5-locales libaa1:i386 libaacs0:i386 libasound2-plugins:i386 libatk-bridge2.0-0t64:i386 libatk1.0-0t64:i386 libatspi2.0-0t64:i386 libavahi-client3:i386 libavahi-common-data:i386 libavahi-common3:i386 libavc1394-0:i386 libbdplus0:i386 libcaca0:i386 libcdparanoia0:i386 libcloudproviders0:i386 libcolord2:i386 libcups2t64:i386 libcurl3t64-gnutls:i386 libdecor-0-0:i386 libdecor-0-plugin-1-gtk:i386 libduktape207:i386 libdv4t64:i386 libegl-mesa0:i386 libegl1:i386 libepoxy0:i386 libgcrypt20:i386 libgdk-pixbuf2.0-bin libgpm2:i386 libgtk-3-0t64:i386 libgudev-1.0-0:i386 libheif-plugin-aomenc:i386 libheif-plugin-x265:i386 libiec61883-0:i386 libjack-jackd2-0:i386 libldap-common libncurses6:i386 libncursesw6:i386 libngtcp2-16:i386 libngtcp2-crypto-gnutls8:i386 libodbc2:i386 libodbccr2:i386 libopencore-amrnb0:i386 libopencore-amrwb0:i386 libosmesa6:i386 libproxy1v5:i386 libraw1394-11:i386 librsvg2-common:i386 libsamplerate0:i386 libsasl2-modules:i386 libsdl2-2.0-0:i386 libshout3:i386 libslang2:i386 libsoup-3.0-0:i386 libspeexdsp1:i386 libsqlite3-0:i386 libtag2:i386 libtheora0:i386 libv4l-0t64:i386 libv4lconvert0t64:i386 libvdpau-va-gl1:i386 libvisual-0.4-0:i386 libwavpack1:i386 libwayland-cursor0:i386 libxcomposite1:i386 libxcursor1:i386 libxdamage1:i386 libxrandr2:i386 libxss1:i386 libxtst6:i386 libxv1:i386 mesa-vdpau-drivers:i386 publicsuffix vdpau-driver-all:i386
+
+# Install Brave browser
+apt-get install --no-install-recommends -y brave-browser
+
+# Install NordVPN
+apt-get install --no-install-recommends -y nordvpn-gui
+
+# Install yt-dlp from backports
+apt-get install -t trixie-backports -y yt-dlp
+
+# Set permissions of brightnessctl so it will work with desktop shortcuts
+chmod u+s /usr/bin/brightnessctl

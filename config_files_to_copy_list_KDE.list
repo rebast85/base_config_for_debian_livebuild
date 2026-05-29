@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# This is the file where the user and system configuration files are set. This list differs per desktop.
+
+# The generate_live_iso.sh script will automatically source the correct file if the
+# desktop variant was configured correctly in the auto/config script.
+
+# The file must be named either
+# - 'generate_live_iso_config_files_LXQT.list'
+# - 'generate_live_iso_config_files_KDE.list'
+# for either LXQT or KDE desktop configuration files respectively.
+
+
+# This array uses the following format: source files/directory|directory in ${lb_work_dir}/config/includes.chroot_after_packages
+ livecd_user_system_config_files=(
+	#
+	# These are the USER configuration files for the livecd user skeleton directory.
+	#
+	"${lb_work_dir}/skeleton-${desktop}/.|etc/skel/" # This contains the default settings I want for most things desktop related.
+    #"${user_home}/.bashrc|etc/skel/" # Colourful bash terminal for user
+    #"${user_home}/.profile|etc/skel/" # User profile
+    #"${user_home}/.config/autostart|etc/skel/.config/" # Autostarted programs
+    "${user_home}/.config/libreoffice/4/user/uno_packages|etc/skel/.config/libreoffice/4/user/" # Libreoffice spell check extension (WritingTool)
+	"${user_home}/.config/mimeapps.list|etc/skel/.config/" # Generic mimeapps list (to open files with the correct programs)
+    #"${user_home}/.config/tilda|etc/skel/.config/" # tilda dropdown terminal configuration
+    "${user_home}/.local/share/qBittorrent/nova3/engines|etc/skel/.local/share/qBittorrent/nova3/" # qBittorrent search engines plugins
+    #"${user_home}/.yt-dlp|etc/skel/" # yt-dlp configuration file
+    "${lb_work_dir}/../base_config_for_debian_livebuild|etc/skel/00_Linux_LiveCDs/"
+    #
+    # These are the system-wide configuration files for the livecd.
+    #
+    "/etc/apt/sources.list|etc/apt/" # (apt configuration (sources list)
+    "/etc/apt/apt.conf.d/99-customconfig.conf|etc/apt/apt.conf.d/" # apt configuration (custom settings)
+    "/etc/bluetooth/input.conf|etc/bluetooth/" # bluetooth input settings (needed for Wiimote to work)
+    "/etc/ncdu.conf|etc/" # ncdu configuration (for colourful ncdu)
+	"/etc/sysctl.d/99-vm.swappiness.conf|etc/sysctl.d/" # system swappiness config (minimize swap memory usage)
+	"/root/.bashrc|root/" # root .bashrc (for red-coloured root prefix)
+	"/var/lib/apt/extended_states|var/lib/apt/" # Copy the current systems package state list to correct auto / manual
+												# installed packages in the live cd and new installations.
+												# NOTE: List only contains auto installed packages.
+)

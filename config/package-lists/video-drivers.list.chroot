@@ -1,0 +1,7 @@
+dxvk \
+i965-va-driver-shaders \
+intel-media-va-driver-non-free \
+mesa-utils \
+mesa-va-drivers \
+mesa-vulkan-drivers \
+nvidia-detect

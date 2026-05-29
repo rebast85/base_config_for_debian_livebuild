@@ -1,0 +1,19 @@
+bison \
+build-essential \
+checkinstall \
+debhelper \
+flex \
+gcc \
+gdb \
+git \
+git-cola \
+gitk \
+libc6-dev \
+libelf-dev \
+libncurses-dev \
+libssl-dev \
+live-build \
+make \
+shellcheck \
+tidy \
+ubuntu-keyring
